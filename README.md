@@ -81,15 +81,6 @@ Yukoo-Site/
 └── img/             → Logo, cortina, favicons e artes
 ```
 
-## ✦ Como rodar
-
-Não precisa instalar nada. Clone o repositório e abra o `index.html` no navegador:
-
-```bash
-git clone https://github.com/GabrielaSilvaz/Yukoo-Site.git
-cd Yukoo-Site
-```
-
 <br>
 
 <div align="center">
