@@ -1,0 +1,879 @@
+@charset "UTF-8";
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    color: #fff;
+}
+
+/* Esconde a barra de rolagem, mas a página continua rolando */
+html{
+    scrollbar-width: none;      /* Firefox */
+    -ms-overflow-style: none;   /* Edge antigo */
+}
+
+::-webkit-scrollbar{
+    display: none;              /* Chrome, Edge, Safari, Opera */
+}
+
+body{
+    background-color: #040404;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.container{
+    width: 100%;
+    max-width: 450px;
+
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* O cabeçalho vira referência de tamanho: tudo dentro dele usa "cqw"
+   (1cqw = 1% da largura do cabeçalho), então cortina e menu crescem e
+   encolhem juntos e o desenho fica igual em qualquer tela. */
+header{
+    container-type: inline-size;
+}
+
+.topo{
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    margin: 0 auto;
+
+    margin-bottom: -10cqw;
+    position: relative;
+    z-index: 2;
+}
+
+#menu{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+
+    background-color: #FF0000;
+
+    height: 11cqw;
+    min-height: 40px;
+    width: 72cqw;
+
+    margin: 0 auto;
+    border-radius: 999px;
+}
+
+#menu > a {
+    text-decoration: none;
+    font-family: 'Cinzel Decorative', serif;
+    font-weight: 700;
+    font-size: clamp(14px, 4.2cqw, 19px);
+    letter-spacing: .5px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, .35);
+
+    padding: 8px 6px; /* área de toque maior no celular */
+    position: relative;
+    z-index: 3; /* fica acima do .topo, senão a imagem bloqueia o clique */
+    color: #fff;
+}
+
+/* Celular: menos margem lateral, para a cortina e o menu ficarem maiores */
+@media (max-width: 480px){
+    .container{
+        padding: 0 8px;
+    }
+
+    #menu{
+        width: 80cqw;
+    }
+}
+
+#divisor{
+    width: 100%;
+
+    height: 5px;
+    background-color: #FF0000;
+
+    margin: 0 auto;
+    margin-top: 10px;
+}
+
+.Linha{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+
+  margin: 0 auto;
+
+}
+
+.conteudo{
+    text-align: center;
+}
+
+/* ===== Fundo estrelado ===== */
+
+/* O fundo (cor + estrelas) fica preso na tela com position: fixed;
+   só o conteúdo rola por cima dele. */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh; /* celular: cobre a tela mesmo quando a barra do navegador some */
+  z-index: -1;
+  pointer-events: none;
+  background-color: #140205;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(230, 30, 55, .55), transparent 40%),
+    radial-gradient(circle at 88% 30%, rgba(190, 15, 40, .50), transparent 45%),
+    radial-gradient(circle at 30% 75%, rgba(160, 10, 30, .45), transparent 40%),
+    radial-gradient(circle at 80% 92%, rgba(200, 20, 45, .50), transparent 45%),
+    linear-gradient(180deg, #5c0812 0%, #2a0409 60%, #140205 100%);
+}
+.fundo-estrelado {
+  position: relative;
+  min-height: 100vh;
+}
+.fundo-estrelado::before,
+.fundo-estrelado::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  pointer-events: none;
+  z-index: 0;
+}
+.fundo-estrelado::before {
+  background-image:
+    radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 90px 120px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 160px 60px, #ffe3e8, transparent),
+    radial-gradient(1px 1px at 60px 180px, #fff, transparent),
+    radial-gradient(1px 1px at 190px 160px, #fff, transparent);
+  background-size: 220px 220px;
+  animation: piscar 3s ease-in-out infinite alternate;
+}
+.fundo-estrelado::after {
+  background-image:
+    radial-gradient(2.5px 2.5px at 50px 80px, #fff, transparent),
+    radial-gradient(2px 2px at 260px 40px, #fff, transparent),
+    radial-gradient(3px 3px at 180px 260px, #fff, transparent),
+    radial-gradient(2px 2px at 330px 200px, #ffe3e8, transparent);
+  background-size: 380px 380px;
+  filter: drop-shadow(0 0 4px #fff);
+  animation: piscar 4.5s ease-in-out infinite alternate-reverse;
+}
+.fundo-estrelado > * { position: relative; z-index: 1; }
+@keyframes piscar {
+  from { opacity: .25; }
+  to   { opacity: 1; }
+}
+
+/* ===== Redes sociais ===== */
+
+.redes{
+    font-family: 'Quicksand', sans-serif;
+    padding: 36px 0 8px;
+}
+
+.redes__titulo{
+    font-family: 'Uncial Antiqua', serif;
+    font-weight: 400;
+    font-size: clamp(2rem, 6vw, 2.6rem);
+    color: #ffd6dc;
+    text-shadow: 0 0 14px rgba(255, 120, 140, .45);
+    margin-bottom: 16px;
+}
+
+.redes__lista{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.redes__item{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 18px 8px 14px;
+
+    text-decoration: none;
+    font-weight: 700;
+    background: linear-gradient(160deg, #b3121f, #5a0710);
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
+
+    transition: transform .3s, box-shadow .3s;
+}
+
+.redes__item svg{
+    width: 32px;
+    height: 32px;
+    fill: #fff;
+}
+
+.redes__item:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .5), 0 0 18px rgba(255, 120, 140, .45);
+}
+
+/* ===== Termos de Serviço ===== */
+
+.termos{
+    --vermelho: #b3121f;
+    --vermelho-escuro: #5a0710;
+    --texto: #fbeaec;
+    --rosa: #ffd6dc;
+
+    font-family: 'Quicksand', sans-serif;
+    color: var(--texto);
+    text-align: left;
+    padding: 40px 0 64px;
+}
+
+.faco{
+    display: grid;
+    grid-template-columns: 1fr; /* a coluna do site tem 450px, então uma lista embaixo da outra */
+    gap: 20px;
+    margin-bottom: 56px;
+}
+
+.faco h2{
+    font-family: 'Uncial Antiqua', serif;
+    font-weight: 400;
+    font-size: clamp(2.2rem, 7vw, 3rem);
+    text-align: center;
+    color: var(--rosa);
+    margin: 0 0 12px;
+    text-shadow: 0 0 14px rgba(255, 120, 140, .45);
+}
+
+.faco ul{
+    list-style: none;
+    padding: 22px 24px;
+    background: linear-gradient(160deg, var(--vermelho), var(--vermelho-escuro));
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 22px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .45);
+    line-height: 1.7;
+    font-size: 1.05rem;
+}
+
+.faco li::before{ content: "• "; }
+.faco small{ opacity: .8; }
+
+.termos__titulo{
+    font-family: 'Great Vibes', cursive;
+    font-weight: 400;
+    font-size: clamp(2.6rem, 8vw, 4rem);
+    text-align: center;
+    margin: 0 0 8px;
+    text-shadow: 0 0 18px rgba(255, 80, 100, .5);
+}
+
+.termos__intro{
+    text-align: center;
+    opacity: .85;
+    margin: 0 0 36px;
+}
+
+.termos details{
+    background: linear-gradient(160deg, var(--vermelho), var(--vermelho-escuro));
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
+    overflow: hidden;
+}
+
+.termos summary{
+    cursor: pointer;
+    list-style: none;
+    padding: 20px 24px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.termos summary::-webkit-details-marker{ display: none; }
+.termos summary::after{ content: "✦"; transition: transform .3s; }
+.termos details[open] summary::after{ transform: rotate(45deg); }
+
+.termos__corpo{
+    padding: 0 24px 22px;
+    line-height: 1.65;
+}
+
+.termos h3{
+    font-size: 1rem;
+    color: var(--rosa);
+    margin: 18px 0 4px;
+}
+
+.termos h3:first-child{ margin-top: 0; }
+
+.termos__alerta{
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-left: 4px solid #fff;
+    background: rgba(0, 0, 0, .3);
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.termos__aceite{
+    text-align: center;
+    margin-top: 32px;
+    font-size: .95rem;
+    opacity: .85;
+}
+
+/* ===== Página de Comissão ===== */
+
+.comissao{
+    --vermelho: #b3121f;
+    --vermelho-escuro: #5a0710;
+    --rosa: #ffd6dc;
+
+    font-family: 'Quicksand', sans-serif;
+    padding: 40px 0 64px;
+}
+
+/* Selo "Comissões abertas" com bolinha piscando */
+.com-status{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin: 0 auto 36px;
+    padding: 8px 18px;
+
+    font-weight: 700;
+    background: rgba(0, 0, 0, .3);
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 999px;
+}
+
+.com-status::before{
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #5dff8a;
+    box-shadow: 0 0 8px #5dff8a;
+    animation: piscar-bolinha 1.4s ease-in-out infinite;
+}
+
+.com-status.fechada::before{
+    background: #888;
+    box-shadow: none;
+    animation: none;
+}
+
+@keyframes piscar-bolinha{
+    50% { opacity: .3; }
+}
+
+/* Cards de preço */
+.com-precos{
+    display: grid;
+    gap: 24px;
+    margin-bottom: 48px;
+}
+
+.com-card{
+    position: relative;
+    padding: 10px 10px 20px;
+
+    background: linear-gradient(160deg, var(--vermelho), var(--vermelho-escuro));
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 22px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
+
+    transition: transform .3s, box-shadow .3s;
+}
+
+.com-card:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .5), 0 0 18px rgba(255, 120, 140, .35);
+}
+
+/* Card "Mais pedido" com contorno rosa brilhante */
+.com-card--destaque{
+    border: 1px solid rgba(255, 214, 220, .7);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .4), 0 0 20px rgba(255, 120, 140, .35);
+}
+
+.com-card__selo{
+    position: absolute;
+    top: -12px;
+    right: 18px;
+    z-index: 1;
+
+    padding: 4px 14px;
+    font-size: .8rem;
+    font-weight: 700;
+    background: #ff0000;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .4);
+}
+
+.com-card__img{
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 14px;
+}
+
+.com-card__img img{
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top;
+
+    transition: transform .4s;
+}
+
+.com-card:hover .com-card__img img{
+    transform: scale(1.05);
+}
+
+.com-card h2{
+    font-family: 'Uncial Antiqua', serif;
+    font-weight: 400;
+    font-size: 1.7rem;
+    color: var(--rosa);
+    text-shadow: 0 0 12px rgba(255, 120, 140, .45);
+}
+
+.com-card__desc{
+    opacity: .85;
+    margin: 4px 12px 14px;
+}
+
+/* Linhas "Busto ....... R$ 00" (vale para os cards e os adicionais) */
+.com-card ul,
+.com-lista{
+    list-style: none;
+    margin: 0 12px;
+    text-align: left;
+}
+
+.com-card li,
+.com-lista li{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px dashed rgba(255, 255, 255, .2);
+}
+
+.com-card li:last-child,
+.com-lista li:last-child{
+    border-bottom: none;
+}
+
+.com-card strong,
+.com-lista strong{
+    color: var(--rosa);
+    white-space: nowrap;
+}
+
+/* Blocos "Adicionais" e "Como pedir" */
+.com-bloco{
+    margin-bottom: 48px;
+}
+
+.com-subtitulo{
+    font-family: 'Uncial Antiqua', serif;
+    font-weight: 400;
+    font-size: clamp(2rem, 6vw, 2.6rem);
+    color: var(--rosa);
+    text-shadow: 0 0 14px rgba(255, 120, 140, .45);
+    margin-bottom: 16px;
+}
+
+.com-lista{
+    margin: 0;
+    padding: 14px 24px;
+    background: linear-gradient(160deg, var(--vermelho), var(--vermelho-escuro));
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 22px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
+}
+
+/* Passo a passo numerado */
+.com-passos{
+    list-style: none;
+    counter-reset: passo;
+    text-align: left;
+}
+
+.com-passos li{
+    counter-increment: passo;
+    position: relative;
+
+    margin-left: 22px;
+    margin-bottom: 18px;
+    padding: 18px 20px 18px 34px;
+
+    background: linear-gradient(160deg, var(--vermelho), var(--vermelho-escuro));
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
+}
+
+/* Bolinha com o número do passo */
+.com-passos li::before{
+    content: counter(passo);
+    position: absolute;
+    left: -22px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+
+    font-family: 'Uncial Antiqua', serif;
+    font-size: 1.3rem;
+    color: var(--vermelho-escuro);
+    background: var(--rosa);
+    border-radius: 50%;
+    box-shadow: 0 0 14px rgba(255, 120, 140, .6);
+}
+
+.com-passos h3{
+    font-size: 1.05rem;
+    color: var(--rosa);
+    margin-bottom: 4px;
+}
+
+.com-passos p{
+    line-height: 1.55;
+    opacity: .9;
+}
+
+/* Botão final */
+.com-final{
+    text-align: center;
+}
+
+.com-botao{
+    display: inline-block;
+    padding: 16px 36px;
+    margin-bottom: 16px;
+
+    font-weight: 700;
+    font-size: 1.15rem;
+    text-decoration: none;
+    background: #ff0000;
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .4), 0 0 20px rgba(255, 0, 0, .5);
+
+    transition: transform .3s, box-shadow .3s;
+}
+
+.com-botao:hover{
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .5), 0 0 28px rgba(255, 80, 100, .8);
+}
+
+.com-final p{
+    opacity: .85;
+}
+
+.com-final p a{
+    color: var(--rosa);
+}
+
+/* ===== Rodapé (direitos autorais) ===== */
+
+.rodape{
+    font-family: 'Quicksand', sans-serif;
+    font-size: .85rem;
+    line-height: 1.6;
+    text-align: center;
+
+    margin-top: 16px;
+    padding: 24px 8px 32px;
+    border-top: 2px solid #ff0000;
+    opacity: .85;
+}
+
+.rodape p + p{
+    margin-top: 6px;
+}
+
+.rodape__credito{
+    font-size: .8rem;
+    opacity: .75;
+}
+
+.rodape strong{
+    color: #ffd6dc;
+}
+
+.rodape a{
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(255, 214, 220, .6);
+    transition: border-color .3s, text-shadow .3s;
+}
+
+.rodape a:hover{
+    border-bottom-color: #ffd6dc;
+    text-shadow: 0 0 10px rgba(255, 120, 140, .8);
+}
+
+/* ===== Tela de entrada ===== */
+
+.intro{
+    display: none;
+}
+
+.intro-ativa .intro,
+.intro.saindo{
+    display: grid;
+    place-items: center;
+
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+
+    background-color: #140205;
+    background-image:
+        radial-gradient(circle at 50% 45%, rgba(230, 30, 55, .45), transparent 55%),
+        linear-gradient(180deg, #5c0812 0%, #2a0409 60%, #140205 100%);
+}
+
+/* Enquanto a tela de entrada está na frente, a página não rola */
+.intro-ativa body{
+    overflow: hidden;
+}
+
+.intro__caixa{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+}
+
+.intro__logo{
+    width: min(72vw, 320px);
+    height: auto;
+    animation:
+        intro-pop .9s cubic-bezier(.2, .8, .3, 1.3) both,
+        intro-flutuar 2.4s ease-in-out .9s infinite;
+    filter: drop-shadow(0 0 18px rgba(255, 80, 100, .6));
+}
+
+/* Barrinha que enche enquanto carrega */
+.intro__barra{
+    width: 140px;
+    height: 4px;
+    background: rgba(255, 255, 255, .15);
+    border-radius: 999px;
+    overflow: hidden;
+    animation: surgir .5s ease-out .4s both;
+}
+
+.intro__barra::after{
+    content: "";
+    display: block;
+    height: 100%;
+    background: #ff0000;
+    box-shadow: 0 0 10px #ff4d63;
+    border-radius: inherit;
+    animation: intro-encher 1.8s ease-in-out .4s both;
+}
+
+/* Saída: a tela some e o logo cresce um pouco */
+.intro.saindo{
+    animation: intro-sumir .7s ease-in forwards;
+    pointer-events: none;
+}
+
+.intro.saindo .intro__caixa{
+    animation: intro-zoom .7s ease-in forwards;
+}
+
+/* Cortina, menu e linha ficam esperando a tela de entrada sair */
+.intro-ativa .topo,
+.intro-ativa #menu,
+.intro-ativa #divisor{
+    animation-play-state: paused;
+}
+
+@keyframes intro-pop{
+    0%   { opacity: 0; transform: scale(.5) rotate(-6deg); }
+    100% { opacity: 1; transform: none; }
+}
+
+@keyframes intro-flutuar{
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+}
+
+@keyframes intro-encher{
+    from { width: 0; }
+    to   { width: 100%; }
+}
+
+@keyframes intro-sumir{
+    to { opacity: 0; visibility: hidden; }
+}
+
+@keyframes intro-zoom{
+    to { transform: scale(1.15); }
+}
+
+/* ===== Animações ===== */
+
+/* Cortina desce ao abrir a página e depois balança de leve */
+.topo{
+    transform-origin: top center;
+    animation:
+        cortina-descer 1s cubic-bezier(.2, .8, .3, 1.2) both,
+        cortina-balancar 6s ease-in-out 1s infinite;
+}
+
+@keyframes cortina-descer{
+    from { opacity: 0; transform: translateY(-40%) scaleY(.6); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes cortina-balancar{
+    0%, 100% { transform: scaleY(1); }
+    50%      { transform: scaleY(1.025); }
+}
+
+/* Menu aparece logo depois da cortina (z-index: fica na frente dela) */
+#menu{
+    position: relative;
+    z-index: 3;
+    animation: surgir .7s ease-out .5s both;
+}
+
+/* Linha vermelha se estica do centro para os lados */
+#divisor{
+    transform-origin: center;
+    animation: esticar .8s ease-out .8s both;
+}
+
+@keyframes esticar{
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+}
+
+/* Sublinhado que cresce ao passar o mouse nos links do menu */
+#menu > a::after{
+    content: "";
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    bottom: 4px;
+    height: 2px;
+    background: #fff;
+    border-radius: 2px;
+    transform: scaleX(0);
+    transition: transform .3s;
+}
+
+#menu > a:hover::after{
+    transform: scaleX(1);
+}
+
+/* Títulos com brilho pulsando devagar */
+.faco h2,
+.termos__titulo{
+    animation: brilhar 3s ease-in-out infinite alternate;
+}
+
+@keyframes brilhar{
+    from { text-shadow: 0 0 10px rgba(255, 120, 140, .3); }
+    to   { text-shadow: 0 0 22px rgba(255, 120, 140, .8); }
+}
+
+/* Conteúdo do tópico aparece suave ao abrir */
+.termos details[open] .termos__corpo{
+    animation: surgir .4s ease-out;
+}
+
+/* Tópicos dos termos: brilho e leve subida ao passar o mouse */
+.termos details{
+    transition: transform .3s, box-shadow .3s;
+}
+
+.termos details:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .5), 0 0 18px rgba(255, 120, 140, .3);
+}
+
+.termos summary{
+    transition: background-color .3s;
+}
+
+.termos summary:hover{
+    background-color: rgba(255, 255, 255, .07);
+}
+
+/* A estrelinha gira ao abrir/fechar */
+.termos summary::after{
+    transition: transform .4s cubic-bezier(.2, .8, .3, 1.4);
+}
+
+.termos details[open] summary::after{
+    transform: rotate(225deg) scale(1.2);
+}
+
+/* Elementos surgem de baixo quando aparecem na tela (o script marca quais) */
+.revelar:not(.visivel){
+    opacity: 0;
+}
+
+.revelar.visivel{
+    animation: surgir .8s ease-out var(--atraso, 0s) backwards;
+}
+
+/* Título que surge E continua brilhando */
+.termos__titulo.revelar.visivel{
+    animation:
+        surgir .8s ease-out var(--atraso, 0s) backwards,
+        brilhar 3s ease-in-out infinite alternate;
+}
+
+@keyframes surgir{
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* Quem pediu "menos movimento" no celular/computador não vê animações */
+@media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .revelar:not(.visivel){
+        opacity: 1;
+    }
+}

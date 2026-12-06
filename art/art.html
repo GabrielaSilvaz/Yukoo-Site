@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Uncial+Antiqua&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="art.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../img/favicon-192.png">
+    <link rel="apple-touch-icon" href="../img/favicon-180.png">
+    <title>YukooWeb - Art</title>
+</head>
+<body>
+    <div class="fundo-estrelado">
+    <div class="container">
+        <header>
+            <a href="../index.html">
+                <img src="../img/topo.png" class="topo" alt="Logo do site">
+            </a>
+            <nav id="menu">
+                <a href="../index.html">Inicio</a>
+                <a href="art.html">Art</a>
+                <a href="../comissao.html">Comissão</a>
+            </nav>
+        </header>
+
+        <div id="divisor"></div>
+
+        <main class="conteudo">
+            <h1 class="titulo-pagina">Portfólio</h1>
+            <p class="subtitulo-pagina">Toque em uma arte para ver em tamanho grande</p>
+
+            <section class="galeria">
+
+                <figure class="arte">
+                    <div class="arte__img">
+                        <img src="../img/Foto1.jpeg" alt="Duas garotas se abraçando, uma de cabelo vermelho curto e outra loira de maria-chiquinha com quimono laranja florido" loading="lazy">
+                    </div>
+                    <figcaption>Arte de Portfólio</figcaption>
+                </figure>
+
+                <figure class="arte">
+                    <div class="arte__img">
+                        <img src="../img/Foto2.jpeg" alt="Elfa de cabelo branco e verde com auréola dourada e vestido branco, em fundo preto" loading="lazy">
+                    </div>
+                    <figcaption>Arte de Portfólio</figcaption>
+                </figure>
+
+                <figure class="arte">
+                    <div class="arte__img">
+                        <img src="../img/Foto3.jpeg" alt="Arte 3" loading="lazy">
+                    </div>
+                    <figcaption>Arte de Portfólio</figcaption>
+                </figure>
+
+                <figure class="arte">
+                    <div class="arte__img">
+                        <img src="../img/Foto4.jpeg" alt="Desenho em preto e branco de uma garota segurando um batom ao lado de um garoto com marcas de beijo no rosto" loading="lazy">
+                    </div>
+                    <figcaption>Arte de Portfólio</figcaption>
+                </figure>
+
+            </section>
+        </main>
+
+        <footer class="rodape">
+            <p>&copy; 2026 Yukoo Comms. Todos os direitos reservados.</p>
+            <p>As artes deste site pertencem à artista e não podem ser copiadas, editadas, repostadas ou usadas sem autorização.</p>
+            <p class="rodape__credito">Site desenvolvido por <a href="https://github.com/GabrielaSilvaz" target="_blank" rel="noopener"><strong>Gabriela S.</strong></a></p>
+        </footer>
+    </div>
+    </div>
+
+    <!-- Visualizador: abre a arte em tamanho grande ao clicar -->
+    <div id="visualizador" hidden>
+        <button id="fechar" aria-label="Fechar">&times;</button>
+        <img id="visualizador-img" src="" alt="">
+        <p id="visualizador-legenda"></p>
+    </div>
+
+    <script>
+        // Faz os elementos surgirem de baixo quando aparecem na tela ao rolar
+        const revelar = document.querySelectorAll(".titulo-pagina, .subtitulo-pagina, .arte");
+
+        const observador = new IntersectionObserver(function (entradas) {
+            let ordem = 0;
+            entradas.forEach(function (entrada) {
+                if (!entrada.isIntersecting) return;
+                // os que aparecem juntos entram um depois do outro
+                entrada.target.style.setProperty("--atraso", (ordem++ * 0.12) + "s");
+                entrada.target.classList.add("visivel");
+                observador.unobserve(entrada.target);
+            });
+        }, { threshold: 0.15 });
+
+        revelar.forEach(function (el) {
+            el.classList.add("revelar");
+            observador.observe(el);
+        });
+
+        const visualizador = document.getElementById("visualizador");
+        const visualizadorImg = document.getElementById("visualizador-img");
+        const visualizadorLegenda = document.getElementById("visualizador-legenda");
+
+        document.querySelectorAll(".arte img").forEach(function (img) {
+            img.addEventListener("click", function () {
+                const legenda = img.closest(".arte").querySelector("figcaption");
+                visualizadorImg.src = img.src;
+                visualizadorImg.alt = img.alt;
+                visualizadorLegenda.textContent = legenda ? legenda.textContent : "";
+                visualizador.hidden = false;
+            });
+        });
+
+        function fecharVisualizador() {
+            visualizador.hidden = true;
+            visualizadorImg.src = "";
+        }
+
+        visualizador.addEventListener("click", function (e) {
+            if (e.target !== visualizadorImg) fecharVisualizador();
+        });
+
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") fecharVisualizador();
+        });
+    </script>
+</body>
+</html>

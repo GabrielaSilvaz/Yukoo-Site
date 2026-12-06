@@ -1,0 +1,452 @@
+@charset "UTF-8";
+
+/* ===== Base ===== */
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    color: #fff;
+}
+
+/* Esconde a barra de rolagem, mas a página continua rolando */
+html{
+    scrollbar-width: none;      /* Firefox */
+    -ms-overflow-style: none;   /* Edge antigo */
+}
+
+::-webkit-scrollbar{
+    display: none;              /* Chrome, Edge, Safari, Opera */
+}
+
+body{
+    background-color: #040404;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.container{
+    width: 100%;
+    max-width: 450px;
+
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* ===== Topo e menu ===== */
+
+/* O cabeçalho vira referência de tamanho: tudo dentro dele usa "cqw"
+   (1cqw = 1% da largura do cabeçalho), então cortina e menu crescem e
+   encolhem juntos e o desenho fica igual em qualquer tela. */
+header{
+    container-type: inline-size;
+}
+
+.topo{
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    margin: 0 auto;
+    margin-bottom: -10cqw;
+
+    position: relative;
+    z-index: 2;
+}
+
+#menu{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+
+    background-color: #FF0000;
+
+    height: 11cqw;
+    min-height: 40px;
+    width: 72cqw;
+
+    margin: 0 auto;
+    border-radius: 999px;
+}
+
+#menu > a{
+    text-decoration: none;
+    font-family: 'Cinzel Decorative', serif;
+    font-weight: 700;
+    font-size: clamp(14px, 4.2cqw, 19px);
+    letter-spacing: .5px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, .35);
+
+    padding: 8px 6px; /* área de toque maior no celular */
+    position: relative;
+    z-index: 3; /* fica acima do .topo, senão a imagem bloqueia o clique */
+    color: #fff;
+}
+
+#menu > a:hover{
+    text-decoration: none;
+}
+
+/* Celular: menos margem lateral, para a cortina e o menu ficarem maiores */
+@media (max-width: 480px){
+    .container{
+        padding: 0 8px;
+    }
+
+    #menu{
+        width: 80cqw;
+    }
+}
+
+#divisor{
+    width: 100%;
+    height: 5px;
+    background-color: #FF0000;
+
+    margin: 10px auto 0;
+}
+
+/* ===== Fundo estrelado ===== */
+
+/* O fundo (cor + estrelas) fica preso na tela com position: fixed;
+   só o conteúdo rola por cima dele. */
+body::before{
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh; /* celular: cobre a tela mesmo quando a barra do navegador some */
+    z-index: -1;
+    pointer-events: none;
+    background-color: #140205;
+    background-image:
+        radial-gradient(circle at 12% 18%, rgba(230, 30, 55, .55), transparent 40%),
+        radial-gradient(circle at 88% 30%, rgba(190, 15, 40, .50), transparent 45%),
+        radial-gradient(circle at 30% 75%, rgba(160, 10, 30, .45), transparent 40%),
+        radial-gradient(circle at 80% 92%, rgba(200, 20, 45, .50), transparent 45%),
+        linear-gradient(180deg, #5c0812 0%, #2a0409 60%, #140205 100%);
+}
+
+.fundo-estrelado{
+    position: relative;
+    min-height: 100vh;
+}
+
+.fundo-estrelado::before,
+.fundo-estrelado::after{
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.fundo-estrelado::before{
+    background-image:
+        radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
+        radial-gradient(1px 1px at 90px 120px, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 160px 60px, #ffe3e8, transparent),
+        radial-gradient(1px 1px at 60px 180px, #fff, transparent),
+        radial-gradient(1px 1px at 190px 160px, #fff, transparent);
+    background-size: 220px 220px;
+    animation: piscar 3s ease-in-out infinite alternate;
+}
+
+.fundo-estrelado::after{
+    background-image:
+        radial-gradient(2.5px 2.5px at 50px 80px, #fff, transparent),
+        radial-gradient(2px 2px at 260px 40px, #fff, transparent),
+        radial-gradient(3px 3px at 180px 260px, #fff, transparent),
+        radial-gradient(2px 2px at 330px 200px, #ffe3e8, transparent);
+    background-size: 380px 380px;
+    filter: drop-shadow(0 0 4px #fff);
+    animation: piscar 4.5s ease-in-out infinite alternate-reverse;
+}
+
+.fundo-estrelado > *{
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes piscar{
+    from { opacity: .25; }
+    to   { opacity: 1; }
+}
+
+/* ===== Conteúdo / Portfólio ===== */
+
+.conteudo{
+    text-align: center;
+    padding-bottom: 32px;
+}
+
+.titulo-pagina{
+    font-family: 'Uncial Antiqua', serif;
+    font-weight: 400;
+    font-size: clamp(2.2rem, 7vw, 3rem);
+    color: #ffd6dc;
+    text-shadow: 0 0 14px rgba(255, 120, 140, .45);
+
+    margin: 32px 0 6px;
+}
+
+.subtitulo-pagina{
+    font-family: 'Quicksand', sans-serif;
+    opacity: .8;
+    margin-bottom: 24px;
+}
+
+.galeria{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+/* Card no mesmo estilo das caixas da página inicial */
+.arte{
+    padding: 8px;
+    background: linear-gradient(160deg, #b3121f, #5a0710);
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
+
+    transition: transform .3s, box-shadow .3s;
+}
+
+.arte:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .5), 0 0 18px rgba(255, 120, 140, .35);
+}
+
+/* Moldura da imagem: arredonda e corta o zoom */
+.arte__img{
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.arte img{
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4; /* retrato: corta menos os desenhos */
+    object-fit: cover;
+    object-position: top;
+
+    cursor: zoom-in;
+    transition: transform .4s;
+}
+
+.arte:hover img{
+    transform: scale(1.05);
+}
+
+.arte figcaption{
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    font-size: .95rem;
+    padding: 10px 4px 4px;
+}
+
+/* ===== Visualizador (arte ampliada) ===== */
+
+#visualizador{
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 16px;
+    background-color: rgba(0, 0, 0, 0.9);
+}
+
+#visualizador[hidden]{
+    display: none;
+}
+
+#visualizador-img{
+    max-width: 100%;
+    max-height: 80vh;
+    border-radius: 8px;
+}
+
+#visualizador-legenda{
+    margin-top: 12px;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+}
+
+/* ===== Animações ===== */
+
+/* Cortina desce ao abrir a página e depois balança de leve */
+.topo{
+    transform-origin: top center;
+    animation:
+        cortina-descer 1s cubic-bezier(.2, .8, .3, 1.2) both,
+        cortina-balancar 6s ease-in-out 1s infinite;
+}
+
+@keyframes cortina-descer{
+    from { opacity: 0; transform: translateY(-40%) scaleY(.6); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes cortina-balancar{
+    0%, 100% { transform: scaleY(1); }
+    50%      { transform: scaleY(1.025); }
+}
+
+/* Menu aparece logo depois da cortina (z-index: fica na frente dela) */
+#menu{
+    position: relative;
+    z-index: 3;
+    animation: surgir .7s ease-out .5s both;
+}
+
+/* Linha vermelha se estica do centro para os lados */
+#divisor{
+    transform-origin: center;
+    animation: esticar .8s ease-out .8s both;
+}
+
+@keyframes esticar{
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+}
+
+/* Sublinhado que cresce ao passar o mouse nos links do menu */
+#menu > a::after{
+    content: "";
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    bottom: 4px;
+    height: 2px;
+    background: #fff;
+    border-radius: 2px;
+    transform: scaleX(0);
+    transition: transform .3s;
+}
+
+#menu > a:hover::after{
+    transform: scaleX(1);
+}
+
+/* Título com brilho pulsando devagar */
+.titulo-pagina{
+    animation: brilhar 3s ease-in-out infinite alternate;
+}
+
+@keyframes brilhar{
+    from { text-shadow: 0 0 10px rgba(255, 120, 140, .3); }
+    to   { text-shadow: 0 0 22px rgba(255, 120, 140, .8); }
+}
+
+/* Elementos surgem de baixo quando aparecem na tela (o script marca quais) */
+.revelar:not(.visivel){
+    opacity: 0;
+}
+
+.revelar.visivel{
+    animation: surgir .8s ease-out var(--atraso, 0s) backwards;
+}
+
+/* Título que surge E continua brilhando */
+.titulo-pagina.revelar.visivel{
+    animation:
+        surgir .8s ease-out var(--atraso, 0s) backwards,
+        brilhar 3s ease-in-out infinite alternate;
+}
+
+@keyframes surgir{
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* Arte ampliada abre com um zoom suave */
+#visualizador:not([hidden]){
+    animation: aparecer .25s ease-out;
+}
+
+#visualizador:not([hidden]) #visualizador-img{
+    animation: ampliar .35s cubic-bezier(.2, .8, .3, 1.2);
+}
+
+@keyframes aparecer{
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes ampliar{
+    from { opacity: 0; transform: scale(.85); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* Quem pediu "menos movimento" no celular/computador não vê animações */
+@media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .revelar:not(.visivel){
+        opacity: 1;
+    }
+}
+
+#fechar{
+    position: absolute;
+    top: 12px;
+    right: 16px;
+
+    background: none;
+    border: none;
+    font-size: 2.5em;
+    cursor: pointer;
+}
+
+/* ===== Rodapé (direitos autorais) ===== */
+
+.rodape{
+    font-family: 'Quicksand', sans-serif;
+    font-size: .85rem;
+    line-height: 1.6;
+    text-align: center;
+
+    margin-top: 16px;
+    padding: 24px 8px 32px;
+    border-top: 2px solid #ff0000;
+    opacity: .85;
+}
+
+.rodape p + p{
+    margin-top: 6px;
+}
+
+.rodape__credito{
+    font-size: .8rem;
+    opacity: .75;
+}
+
+.rodape strong{
+    color: #ffd6dc;
+}
+
+.rodape a{
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(255, 214, 220, .6);
+    transition: border-color .3s, text-shadow .3s;
+}
+
+.rodape a:hover{
+    border-bottom-color: #ffd6dc;
+    text-shadow: 0 0 10px rgba(255, 120, 140, .8);
+}
